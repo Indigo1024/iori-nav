@@ -66,7 +66,7 @@ npx wrangler d1 execute book --remote --file=schema.sql
 - 登录走 form POST，成功后写 `admin_session=<uuid>; HttpOnly; Secure; SameSite=Lax`，对应 KV `session_${token}`；TTL 用户可选 1/7/30/60/90 天
 - CSRF：登录同时生成 `csrf_${token}` 写 KV，`functions/admin/index.js` 把它注入到 admin HTML `<meta name="csrf-token">`
 - 中间件对 `/api/*` 的 `POST/PUT/DELETE/PATCH` 强制校验 `X-CSRF-Token` 头（**`/api/config/submit` 例外**：用 Origin/Referer 同源校验，因为它是匿名公开提交接口）
-- 登录失败计数 `login_fail_${ip}`：5 次/10 分钟锁定
+- 登录失败计数 `login_fail_${ip}`：30 次/10 分钟锁定
 - 字符串比较使用 `timingSafeEqual()` 防时序攻击
 
 ### 5. Settings 双层缓存

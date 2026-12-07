@@ -20,7 +20,7 @@ async function createAdminSession(env, ttl = 86400) {
 }
 
 // 暴力破解防护配置
-const MAX_LOGIN_ATTEMPTS = 5;
+const MAX_LOGIN_ATTEMPTS = 30;
 const LOCKOUT_SECONDS = 600; // 10 分钟
 const ALLOWED_LOGIN_DURATIONS = new Set([1, 7, 30, 60, 90]);
 
